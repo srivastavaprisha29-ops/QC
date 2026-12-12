@@ -16,6 +16,8 @@ jobs:
       - run: python -m qc.experiments.qubit
       - run: python -m qc.experiments.benchmark
       - run: python -m qc.experiments.noise
+      - run: python -m qc.experiments.optimization
+      - run: python -m qc.experiments.variational
       - uses: actions/upload-artifact@v4
         with:
           name: qc-experiments
