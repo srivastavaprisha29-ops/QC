@@ -15,6 +15,7 @@ jobs:
       - run: python -m qc.experiments.bell --plot
       - run: python -m qc.experiments.qubit
       - run: python -m qc.experiments.benchmark
+      - run: python -m qc.experiments.noise
       - uses: actions/upload-artifact@v4
         with:
           name: qc-experiments
