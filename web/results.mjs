@@ -10,3 +10,5 @@ for(const [file,title,metric] of specs){
  const a=document.createElement('a');a.href='./results/'+file+'.json';a.textContent='Inspect raw experimental data';card.append(a);
  }catch{const p=document.createElement('p');p.textContent='Verified build results not available in this environment.';card.append(p);}
 }
+
+const report=document.createElement('button');report.textContent='Download research summary';root.after(report);report.onclick=()=>{const body=['# QC research summary','Local simulator experiments; no hardware or quantum advantage claims.',...Array.from(root.querySelectorAll('article'),a=>a.innerText)].join('\n\n');const url=URL.createObjectURL(new Blob([body],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='qc-research-summary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
