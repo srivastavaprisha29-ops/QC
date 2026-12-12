@@ -161,3 +161,7 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestones, deliverable
 ## License
 
 No license has been selected yet. Until one is added, standard copyright rules apply.
+
+## Interactive laboratory and reproducibility
+
+The browser laboratory lives in `web/`. Run `python -m http.server 8000 --directory web` locally. It supports 1–6 qubits, gate editing by insertion/undo, exact statevectors, reduced Bloch vectors and synthetic readout errors. Install Python dependencies with `pip install -e '.[dev]'` and run `pytest -q`; browser engine tests use `node --test web/engine.test.mjs`. Browser acceptance uses `npm install --no-save --package-lock=false @playwright/test@1.51.1`, `npx playwright install chromium`, then `npx playwright test`. The Pages workflow regenerates experiment JSON and publishes it with the site after validation. Select GitHub Actions as the Pages source if not already configured. Deployment is not assumed successful until the workflow passes. No physical hardware or quantum advantage claims.
