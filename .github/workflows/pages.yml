@@ -1,0 +1,52 @@
+name: QC Pages
+on:
+  workflow_run:
+    workflows: ["QC validation"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read
+concurrency:
+  group: qc-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - run: pytest -q
+      - run: |
+          python -m qc.experiments.benchmark
+          python -m qc.experiments.noise
+          python -m qc.experiments.optimization
+          python -m qc.experiments.variational
+          python -m qc.experiments.qml
+          mkdir -p web/results
+          cp results/*.json web/results/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test web/engine.test.mjs
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - uses: actions/deploy-pages@v4
+        id: deployment
