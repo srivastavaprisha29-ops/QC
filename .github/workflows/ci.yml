@@ -23,6 +23,9 @@ jobs:
         with:
           node-version: '22'
       - run: node --test web/engine.test.mjs
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
       - uses: actions/upload-artifact@v4
         with:
           name: qc-experiments
