@@ -2,9 +2,13 @@ export function simulate(n,gates){
  if(!Number.isInteger(n)||n<1||n>6)throw Error("1–6 qubits required");
  const size=2**n,r=new Float64Array(size),i=new Float64Array(size);r[0]=1;
  const matrices={H:[1,0,1,0,1,0,-1,0].map(x=>x/Math.sqrt(2)),X:[0,0,1,0,1,0,0,0],Y:[0,0,0,-1,0,1,0,0],Z:[1,0,0,0,0,0,-1,0],S:[1,0,0,0,0,0,0,1],T:[1,0,0,0,0,0,Math.SQRT1_2,Math.SQRT1_2]};
- for(const {gate,q,control} of gates){
+ for(const {gate,q,control,angle} of gates){
  if(!Number.isInteger(q)||q<0||q>=n)throw Error("invalid target");
  const bit=1<<q;
+ if(gate==="CP"){
+ if(!Number.isInteger(control)||control<0||control>=n||control===q||!Number.isFinite(angle))throw Error("invalid controlled phase");
+ for(let a=0;a<size;a++)if((a&bit)&&(a&(1<<control))){const re=r[a],im=i[a];r[a]=re*Math.cos(angle)-im*Math.sin(angle);i[a]=re*Math.sin(angle)+im*Math.cos(angle);}continue;
+ }
  if(gate==="CX"){
  if(!Number.isInteger(control)||control<0||control>=n||control===q)throw Error("invalid control");
  for(let a=0;a<size;a++)if(!(a&bit)&&(a&(1<<control))){const b=a|bit;[r[a],r[b]]=[r[b],r[a]];[i[a],i[b]]=[i[b],i[a]];}continue;
