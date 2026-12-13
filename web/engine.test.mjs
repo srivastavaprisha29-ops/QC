@@ -5,3 +5,6 @@ test("phase",()=>{const s=simulate(1,[{gate:"H",q:0},{gate:"S",q:0}]);close(bloc
 test("readout",()=>{const s=readout(simulate(2,[]),.2);s.forEach((v,j)=>close(v.p,[.64,.16,.16,.04][j]));});
 test("normalization",()=>{const s=simulate(3,["H","Y","T","X","Z","S"].map(gate=>({gate,q:1})));close(s.reduce((a,b)=>a+b.p,0),1);});
 test("invalid control",()=>assert.throws(()=>simulate(2,[{gate:"CX",q:0,control:0}])));
+
+test("controlled phase",()=>{const s=simulate(2,[{gate:"X",q:0},{gate:"X",q:1},{gate:"CP",q:0,control:1,angle:Math.PI/2}]);close(s[3].re,0);close(s[3].im,1);});
+test("QFT basis one",()=>{const g=[{gate:"X",q:0}];for(let j=2;j>=0;j--){g.push({gate:"H",q:j});for(let k=j-1;k>=0;k--)g.push({gate:"CP",q:k,control:j,angle:Math.PI/2**(j-k)});}g.push({gate:"CX",q:2,control:0},{gate:"CX",q:0,control:2},{gate:"CX",q:2,control:0});simulate(3,g).forEach((v,k)=>{close(v.re,Math.cos(2*Math.PI*k/8)/Math.sqrt(8));close(v.im,Math.sin(2*Math.PI*k/8)/Math.sqrt(8));});});
