@@ -24,3 +24,5 @@ for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
 }
 
 test('algorithm presets and gate removal',async({page})=>{await page.goto('http://127.0.0.1:8000/');await page.locator('#preset').selectOption('grover');await expect(page.locator('#bars .bar').nth(3)).toContainText('100.00%');await page.locator('#preset').selectOption('bv');await expect(page.locator('#bars .bar').nth(5)).toContainText('50.00%');await expect(page.locator('#bars .bar').nth(13)).toContainText('50.00%');await page.getByRole('button',{name:'Remove X gate 1',exact:true}).click();await expect(page.locator('#status')).toContainText('9 gates');});
+
+test('QFT preset',async({page})=>{await page.goto('http://127.0.0.1:8000/');await page.locator('#preset').selectOption('qft');await expect(page.locator('#bars .bar')).toHaveCount(8);for(const bar of await page.locator('#bars .bar').all())await expect(bar).toContainText('12.50%');});
