@@ -50,3 +50,13 @@ jobs:
           path: web
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify public site and research datasets
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --retry 8 --retry-all-errors --retry-delay 5 "${SITE_URL%/}/" -o /tmp/qc-index.html
+          grep -q 'Quantum laboratory' /tmp/qc-index.html
+          for name in algorithms noise optimization variational qml; do
+            curl --fail --retry 8 --retry-all-errors --retry-delay 5 "${SITE_URL%/}/results/$name.json" -o /tmp/qc-result.json
+            python -c 'import json; assert json.load(open("/tmp/qc-result.json"))["rows"]'
+          done
