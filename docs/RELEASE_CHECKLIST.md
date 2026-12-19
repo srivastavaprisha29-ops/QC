@@ -3,8 +3,8 @@
 Scope: local Python experiments and static browser lab, not hardware execution.
 
 - [x] Full regression including dashboard and downloads passed at b6d6941 (run 49607804466).
-- [ ] Pages deployment succeeds for the same validated revision.
-- [ ] Public site loads, presets work and all five experiment JSON datasets are available.
+- [x] Pages deployment succeeded for validated revision 46cc908 (run 49970225047). Latest licensed revision requires fresh validation.
+- [x] Public HTML and all five JSON datasets passed deployment smoke checks; presets passed predeployment browser acceptance.
 - [x] Research summary and experiment JSON downloads passed local browser acceptance.
 - [x] Owner approved MIT license; LICENSE committed.
 - [ ] Publish initial simulator release after gates pass.
@@ -20,3 +20,5 @@ Run 49608087487 again passed build and browser tests but failed at configure-pag
 Revision `1142575c74c514c34702865c926020821f9b4d7e` passed full CI (49648616790). Deployment run 49648903164 successfully uploaded artifact 16931222572 before failing at Pages configuration. Download the artifact from the run, extract it, and serve the extracted directory containing index.html with `python -m http.server 8000`; open http://localhost:8000. Artifact expires 2027-03-15. This is a tested build, not a published release. MIT license subsequently approved and committed. Public deployment and live checks remain outstanding.
 
 Pages source changed to GitHub Actions by owner; deployment run 49970225047 retriggered. Live acceptance remains pending.
+
+Production deployment 49970225047 completed successfully, including public HTML and dataset smoke checks. Latest licensed revision is undergoing CI and deployment. Release publication remains gated on successful validation and deployment of the release revision.
