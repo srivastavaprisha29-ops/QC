@@ -6,7 +6,7 @@ Scope: local Python experiments and static browser lab, not hardware execution.
 - [ ] Pages deployment succeeds for the same validated revision.
 - [ ] Public site loads, presets work and all five experiment JSON datasets are available.
 - [x] Research summary and experiment JSON downloads passed local browser acceptance.
-- [ ] Owner selects license before representing the project as open source.
+- [x] Owner approved MIT license; LICENSE committed.
 - [ ] Publish initial simulator release after gates pass.
 
 Known limits: browser supports up to six qubits, synthetic independent readout errors, fixed algorithm presets and projected Bloch vectors. QML is exploratory synthetic XOR. Hardware integration and publication-quality research are outside this initial simulator release. No quantum advantage claims.
@@ -17,4 +17,6 @@ Run 49608087487 again passed build and browser tests but failed at configure-pag
 
 ## Validated release candidate
 
-Revision `1142575c74c514c34702865c926020821f9b4d7e` passed full CI (49648616790). Deployment run 49648903164 successfully uploaded artifact 16931222572 before failing at Pages configuration. Download the artifact from the run, extract it, and serve the extracted directory containing index.html with `python -m http.server 8000`; open http://localhost:8000. Artifact expires 2027-03-15. This is a tested build, not a published release. No license has been approved. Public deployment and live checks remain outstanding.
+Revision `1142575c74c514c34702865c926020821f9b4d7e` passed full CI (49648616790). Deployment run 49648903164 successfully uploaded artifact 16931222572 before failing at Pages configuration. Download the artifact from the run, extract it, and serve the extracted directory containing index.html with `python -m http.server 8000`; open http://localhost:8000. Artifact expires 2027-03-15. This is a tested build, not a published release. MIT license subsequently approved and committed. Public deployment and live checks remain outstanding.
+
+Pages source changed to GitHub Actions by owner; deployment run 49970225047 retriggered. Live acceptance remains pending.
