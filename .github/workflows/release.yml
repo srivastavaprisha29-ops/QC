@@ -1,0 +1,28 @@
+name: QC initial release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qc-initial-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful validation and deployment for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in ci.yml pages.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$GITHUB_SHA&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
+          done
+          test -f LICENSE
+      - name: Publish initial simulator release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 --target "$GITHUB_SHA" --title "QC v0.1.0 — Simulator laboratory" --notes "Initial validated simulator release. Includes quantum foundations, protocols, algorithms, synthetic noise, compilation, exploratory VQE and QML, and the browser laboratory. No physical hardware or quantum advantage claims. MIT licensed."
