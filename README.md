@@ -45,7 +45,7 @@ flowchart LR
 | 04 · Noise and compilation | Depolarizing, phase damping, measurement noise, transpilation | Ideal-versus-noisy comparisons, circuit cost and confidence intervals |
 | 05 · Exploratory research | Small variational circuits, optimization sensitivity, toy quantum ML | Matched classical baselines, repeated seeds and transparent limitations |
 
-All rows describe **planned** work, not completed implementations.
+The listed simulator experiments are implemented and have passed regression CI; hardware execution remains optional and unverified.
 
 ## Core mathematics
 
@@ -106,7 +106,7 @@ python -m pip install -e ".[dev]"
 pytest -q
 ```
 
-**These are target commands, not yet verified for the current empty repository.**
+These installation and test commands have passed GitHub Actions validation.
 
 ## Acceptance criteria
 
@@ -160,7 +160,7 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestones, deliverable
 
 ## License
 
-No license has been selected yet. Until one is added, standard copyright rules apply.
+Licensed under the [MIT License](LICENSE).
 
 ## Interactive laboratory and reproducibility
 
