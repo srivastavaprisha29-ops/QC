@@ -28,3 +28,24 @@ test('algorithm presets and gate removal',async({page})=>{await page.goto('http:
 test('QFT preset',async({page})=>{await page.goto('http://127.0.0.1:8000/');await page.locator('#preset').selectOption('qft');await expect(page.locator('#bars .bar')).toHaveCount(8);for(const bar of await page.locator('#bars .bar').all())await expect(bar).toContainText('12.50%');});
 
 test('research dashboard and report download',async({page})=>{await page.goto('http://127.0.0.1:8000/');await expect(page.locator('#research-results article a')).toHaveCount(5);await expect(page.locator('#research-results')).not.toContainText('not available');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download research summary'}).click();expect((await download).suggestedFilename()).toBe('qc-research-summary.txt');});
+
+test('timeline, rotations and gate reorder',async({page})=>{
+ await page.goto('http://127.0.0.1:8000/');
+ await page.locator('#bell').click();
+ await page.locator('#step').fill('0');
+ await expect(page.locator('#bars .bar').first()).toContainText('100.00%');
+ await page.locator('#step-next').click();
+ await expect(page.locator('#bars .bar').nth(1)).toContainText('50.00%');
+ await page.locator('#step-end').click();
+ await expect(page.locator('#bars .bar').nth(3)).toContainText('50.00%');
+ await page.locator('#edit-gate').selectOption('1');
+ await page.locator('#move-left').click();
+ await expect(page.locator('#bars .bar').nth(1)).toContainText('50.00%');
+ await page.locator('#clear').click();
+ await page.locator('#angle').fill('180');
+ await page.getByRole('button',{name:'RY',exact:true}).click();
+ await expect(page.locator('#bars .bar').nth(1)).toContainText('100.00%');
+ await page.locator('#angle').fill('0');
+ await page.locator('#apply-edit').click();
+ await expect(page.locator('#bars .bar').first()).toContainText('100.00%');
+});
