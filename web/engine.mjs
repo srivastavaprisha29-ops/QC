@@ -13,7 +13,12 @@ export function simulate(n,gates){
  if(!Number.isInteger(control)||control<0||control>=n||control===q)throw Error("invalid control");
  for(let a=0;a<size;a++)if(!(a&bit)&&(a&(1<<control))){const b=a|bit;[r[a],r[b]]=[r[b],r[a]];[i[a],i[b]]=[i[b],i[a]];}continue;
  }
- const m=matrices[gate];if(!m)throw Error("unknown gate");
+ let m=matrices[gate];
+ if(["RX","RY","RZ"].includes(gate)){
+ if(!Number.isFinite(angle))throw Error("invalid rotation angle");
+ const c=Math.cos(angle/2),s=Math.sin(angle/2);
+ m=gate==="RX"?[c,0,0,-s,0,-s,c,0]:gate==="RY"?[c,0,-s,0,s,0,c,0]:[c,-s,0,0,0,0,c,s];
+ }if(!m)throw Error("unknown gate");
  for(let a=0;a<size;a++)if(!(a&bit)){const b=a|bit,ar=r[a],ai=i[a],br=r[b],bi=i[b];
  r[a]=m[0]*ar-m[1]*ai+m[2]*br-m[3]*bi;i[a]=m[0]*ai+m[1]*ar+m[2]*bi+m[3]*br;
  r[b]=m[4]*ar-m[5]*ai+m[6]*br-m[7]*bi;i[b]=m[4]*ai+m[5]*ar+m[6]*bi+m[7]*br;}
@@ -29,3 +34,5 @@ export function bloch(states,q){
  for(let a=0;a<states.length;a++)if(!(a&bit)){const u=states[a],v=states[a|bit];x+=2*(u.re*v.re+u.im*v.im);y+=2*(u.re*v.im-u.im*v.re);z+=u.p-v.p;}
  return [x,y,z];
 }
+
+export function inspectStep(n,gates,step){if(!Number.isInteger(step)||step<0||step>gates.length)throw Error("invalid circuit step");return simulate(n,gates.slice(0,step));}
