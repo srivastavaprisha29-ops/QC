@@ -50,3 +50,5 @@ test('timeline, rotations and gate reorder',async({page})=>{
  await page.locator('#apply-edit').click();
  await expect(page.locator('#bars .bar').first()).toContainText('100.00%');
 });
+
+test('diagnostics follow Bell timeline',async({page})=>{await page.goto('http://127.0.0.1:8000/');await page.locator('#bell').click();await expect(page.locator('#purity')).toContainText('0.500000');await expect(page.locator('#entropy')).toContainText('1.000000');await page.locator('#step-prev').click();await expect(page.locator('#purity')).toContainText('1.000000');await expect(page.locator('#entropy')).toContainText('0.000000');});
