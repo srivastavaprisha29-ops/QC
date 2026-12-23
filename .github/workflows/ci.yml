@@ -11,6 +11,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e '.[dev]'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: pytest -q
       - run: python -m qc.experiments.bell --plot
       - run: python -m qc.experiments.qubit
@@ -19,9 +22,6 @@ jobs:
       - run: python -m qc.experiments.optimization
       - run: python -m qc.experiments.variational
       - run: python -m qc.experiments.qml
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - run: node --test web/engine.test.mjs
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install --with-deps chromium
