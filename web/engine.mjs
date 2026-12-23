@@ -36,3 +36,13 @@ export function bloch(states,q){
 }
 
 export function inspectStep(n,gates,step){if(!Number.isInteger(step)||step<0||step>gates.length)throw Error("invalid circuit step");return simulate(n,gates.slice(0,step));}
+
+export function diagnostics(states,q){
+ if(!Number.isInteger(q)||q<0||2**q>=states.length)throw Error("invalid qubit");
+ const [x,y,z]=bloch(states,q),radius=Math.min(1,Math.hypot(x,y,z));
+ const eigenvalues=[(1+radius)/2,(1-radius)/2];
+ const entropy=-eigenvalues.reduce((sum,p)=>sum+(p>0?p*Math.log2(p):0),0);
+ const density=[[{re:(1+z)/2,im:0},{re:x/2,im:-y/2}],[{re:x/2,im:y/2},{re:(1-z)/2,im:0}]];
+ const reference=states.find(s=>s.p>1e-14),phase0=reference?Math.atan2(reference.im,reference.re):0;
+ return {density,purity:(1+radius*radius)/2,entropy,eigenvalues,referenceBasis:reference?.basis,phases:states.map(s=>({basis:s.basis,p:s.p,phase:s.p>1e-14?Math.atan2(Math.sin(Math.atan2(s.im,s.re)-phase0),Math.cos(Math.atan2(s.im,s.re)-phase0)):null}))};
+}
